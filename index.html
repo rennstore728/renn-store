@@ -1,0 +1,2315 @@
+<!DOCTYPE html>  
+<html lang="id">  
+<head>  
+  <meta charset="UTF-8" />  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />  
+  <title>Renn Store - Panel Pterodactyl</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>  
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>  
+  <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>  
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>  
+  <style>  
+    :root {  
+      --primary: #38bdf8;  
+      --primary-dark: #0ea5e9;  
+      --secondary: #8b5cf6;  
+      --bg: #0a0a0a;  
+      --card: rgba(20, 20, 20, 0.7);  
+      --text: #f8fafc;  
+      --text-light: #cbd5e1;  
+      --border: rgba(255, 255, 255, 0.08);  
+      --ok: #10b981;  
+      --err: #ef4444;  
+      --warning: #f59e0b;  
+      --promo: #f59e0b;  
+      --promo-dark: #d97706;  
+      --whatsapp: #25D366;  
+      --whatsapp-dark: #128C7E;  
+      --radius: 20px;  
+      --gap: 24px;  
+      --pad: 32px;  
+      --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);  
+    }  
+
+    * {  
+      margin: 0;  
+      padding: 0;  
+      box-sizing: border-box;  
+    }  
+
+    html {  
+      scroll-behavior: smooth;  
+    }  
+
+    body {  
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;  
+      background-color: var(--bg);  
+      color: var(--text);  
+      min-height: 100vh;  
+      line-height: 1.6;  
+      overflow-x: hidden;  
+    }  
+
+    #vanta-bg {  
+      position: fixed;  
+      width: 100%;  
+      height: 100%;  
+      top: 0;  
+      left: 0;  
+      z-index: -2;  
+      opacity: 0.4;  
+    }  
+
+    .bg-overlay {  
+      position: fixed;  
+      top: 0; left: 0; width: 100%; height: 100%;  
+      background: radial-gradient(circle at 50% 50%, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.95) 100%);  
+      z-index: -1;  
+      pointer-events: none;  
+    }  
+
+    .glass-nav {  
+      position: fixed;  
+      top: 0;  
+      width: 100%;  
+      background: rgba(10, 10, 10, 0.6);  
+      backdrop-filter: blur(25px);  
+      -webkit-backdrop-filter: blur(25px);  
+      border-bottom: 1px solid var(--border);  
+      z-index: 1000;  
+      padding: 1.2rem 0;  
+      transition: var(--transition);  
+    }  
+
+    .glass-nav.scrolled {  
+      padding: 1rem 0;  
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);  
+    }  
+
+    .container {  
+      width: min(100%, 1200px);  
+      margin: 0 auto;  
+      padding: 0 20px;  
+    }  
+
+    .nav-container {  
+      display: flex;  
+      justify-content: space-between;  
+      align-items: center;  
+    }  
+
+    .nav-logo {  
+      font-family: 'Space Grotesk', sans-serif;  
+      font-size: 1.8rem;  
+      font-weight: 800;  
+      text-decoration: none;  
+      color: var(--text);  
+      display: flex;  
+      align-items: center;  
+      gap: 10px;  
+    }  
+
+    .nav-logo-icon {  
+      width: 40px;  
+      height: 40px;  
+      display: flex;  
+      align-items: center;  
+      justify-content: center;  
+      background: rgba(56, 189, 248, 0.1);  
+      border-radius: 12px;  
+      border: 1px solid rgba(56, 189, 248, 0.3);  
+      color: var(--primary);  
+    }  
+
+    .nav-logo span {  
+      background: linear-gradient(135deg, var(--primary), var(--secondary));  
+      -webkit-background-clip: text;  
+      background-clip: text;  
+      color: transparent;  
+    }  
+
+    .nav-menu {  
+      display: flex;  
+      gap: 2rem;  
+      list-style: none;  
+    }  
+
+    .nav-link {  
+      color: var(--text-light);  
+      text-decoration: none;  
+      font-weight: 500;  
+      transition: var(--transition);  
+      position: relative;  
+      padding: 5px 0;  
+      font-size: 0.95rem;  
+    }  
+
+    .nav-link::after {  
+      content: '';  
+      position: absolute;  
+      bottom: 0;  
+      left: 0;  
+      width: 0;  
+      height: 2px;  
+      background: var(--primary);  
+      transition: width 0.3s;  
+      box-shadow: 0 0 10px var(--primary);  
+    }  
+
+    .nav-link:hover {  
+      color: var(--text);  
+    }  
+
+    .nav-link:hover::after {  
+      width: 100%;  
+    }  
+
+    .nav-controls {  
+      display: flex;  
+      align-items: center;  
+      gap: 1.5rem;  
+    }  
+
+    .nav-cta {  
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));  
+      color: white;  
+      padding: 12px 28px;  
+      border-radius: var(--radius);  
+      text-decoration: none;  
+      font-weight: 700;  
+      transition: var(--transition);  
+      box-shadow: 0 4px 20px rgba(56, 189, 248, 0.3);  
+      border: 1px solid rgba(255, 255, 255, 0.1);  
+      font-family: 'Space Grotesk', sans-serif;  
+    }  
+
+    .nav-cta:hover {  
+      transform: translateY(-3px);  
+      box-shadow: 0 8px 30px rgba(56, 189, 248, 0.5);  
+    }  
+
+    .hamburger {  
+      display: none;  
+      background: none;  
+      border: none;  
+      color: var(--text);  
+      font-size: 1.5rem;  
+      cursor: pointer;  
+      width: 40px;  
+      height: 40px;  
+      border-radius: 10px;  
+      background: rgba(255, 255, 255, 0.05);  
+      border: 1px solid var(--border);  
+    }  
+
+    .preloader {  
+      position: fixed;  
+      top: 0;  
+      left: 0;  
+      width: 100%;  
+      height: 100%;  
+      background: var(--bg);  
+      display: flex;  
+      justify-content: center;  
+      align-items: center;  
+      z-index: 9999;  
+      transition: opacity 0.5s, visibility 0.5s;  
+    }  
+
+    .loader-text {  
+      font-family: 'Space Grotesk', sans-serif;  
+      font-size: 3.5rem;  
+      font-weight: 800;  
+      display: flex;  
+      gap: 5px;  
+    }  
+
+    .loader-deline {  
+      color: var(--text);   
+    }  
+
+    .loader-cloud {  
+      background: linear-gradient(135deg, var(--primary), var(--secondary));  
+      -webkit-background-clip: text;  
+      background-clip: text;  
+      color: transparent;   
+      text-shadow: 0 0 20px rgba(56, 189, 248, 0.5);  
+    }  
+
+    .hero {  
+      padding: 140px 0 60px;  
+      text-align: center;  
+      position: relative;  
+      overflow: hidden;  
+    }  
+
+    .hero-badge {  
+      display: inline-flex;  
+      align-items: center;  
+      gap: 8px;  
+      padding: 10px 20px;  
+      border-radius: 50px;  
+      background: rgba(56, 189, 248, 0.1);  
+      border: 1px solid rgba(56, 189, 248, 0.3);  
+      color: var(--primary);  
+      font-weight: 600;  
+      font-size: 0.9rem;  
+      margin-bottom: 1.5rem;  
+      backdrop-filter: blur(10px);  
+    }  
+
+    .hero-title {  
+      font-family: 'Space Grotesk', sans-serif;  
+      font-size: clamp(3rem, 6vw, 5rem);  
+      font-weight: 800;  
+      margin-bottom: 1.5rem;  
+      line-height: 1.1;  
+      background: linear-gradient(135deg, var(--text), var(--primary), var(--secondary));  
+      -webkit-background-clip: text;  
+      background-clip: text;  
+      color: transparent;  
+      text-shadow: 0 0 30px rgba(56, 189, 248, 0.2);  
+    }  
+
+    .hero-subtitle {  
+      font-size: clamp(1.1rem, 2vw, 1.3rem);  
+      color: var(--text-light);  
+      max-width: 700px;  
+      margin: 0 auto 2.5rem;  
+      line-height: 1.8;  
+    }  
+
+    .hero-badges {  
+      display: flex;  
+      gap: 1rem;  
+      margin-top: 2rem;  
+      justify-content: center;  
+      flex-wrap: wrap;  
+    }  
+
+    .badge {  
+      background: rgba(56, 189, 248, 0.1);  
+      border: 1px solid rgba(56, 189, 248, 0.3);  
+      padding: 12px 24px;  
+      border-radius: var(--radius);  
+      display: flex;  
+      align-items: center;  
+      gap: 10px;  
+      font-size: 0.9rem;  
+      font-weight: 500;  
+      color: var(--text);  
+      transition: var(--transition);  
+      backdrop-filter: blur(10px);  
+    }  
+
+    .badge:hover {  
+      transform: translateY(-5px);  
+      background: rgba(56, 189, 248, 0.2);  
+      border-color: var(--primary);  
+      box-shadow: 0 10px 25px rgba(56, 189, 248, 0.2);  
+    }  
+
+    .badge i {  
+      color: var(--primary);  
+    }  
+
+    section {  
+      padding: 80px 0;  
+    }  
+
+    .section-title {  
+      font-family: 'Space Grotesk', sans-serif;  
+      font-size: clamp(2.5rem, 5vw, 3.5rem);  
+      text-align: center;  
+      margin-bottom: 1rem;  
+      font-weight: 800;  
+      color: var(--text);  
+    }  
+
+    .section-title span {  
+      background: linear-gradient(135deg, var(--primary), var(--secondary));  
+      -webkit-background-clip: text;  
+      background-clip: text;  
+      color: transparent;  
+    }  
+
+    .section-subtitle {  
+      text-align: center;  
+      color: var(--text-light);  
+      max-width: 700px;  
+      margin: 0 auto 3rem;  
+      font-size: 1.1rem;  
+      line-height: 1.8;  
+    }  
+
+    .features-grid {  
+      display: grid;  
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));  
+      gap: var(--gap);  
+      margin-top: 3rem;  
+    }  
+
+    .feature-card {  
+      background: var(--card);  
+      border-radius: var(--radius);  
+      padding: var(--pad);  
+      border: 1px solid var(--border);  
+      transition: var(--transition);  
+      text-align: center;  
+      backdrop-filter: blur(40px);  
+      -webkit-backdrop-filter: blur(40px);  
+      position: relative;  
+      overflow: hidden;  
+    }  
+
+    .feature-card::before {  
+      content: '';  
+      position: absolute;  
+      top: 0;  
+      left: 0;  
+      right: 0;  
+      height: 1px;  
+      background: linear-gradient(90deg, transparent, var(--primary), transparent);  
+    }  
+
+    .feature-card:hover {  
+      transform: translateY(-10px) scale(1.02);  
+      border-color: var(--primary);  
+      box-shadow: 0 20px 60px rgba(56, 189, 248, 0.15);  
+    }  
+
+    .feature-icon {  
+      width: 70px;  
+      height: 70px;  
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));  
+      border-radius: 18px;  
+      display: flex;  
+      align-items: center;  
+      justify-content: center;  
+      margin: 0 auto 1.5rem;  
+      font-size: 1.8rem;  
+      color: white;  
+      transition: var(--transition);  
+    }  
+
+    .feature-card:hover .feature-icon {  
+      transform: rotateY(180deg);  
+    }  
+
+    .feature-card h3 {  
+      font-family: 'Space Grotesk', sans-serif;  
+      font-size: 1.4rem;  
+      margin-bottom: 1rem;  
+      color: var(--text);  
+    }  
+
+    .feature-card p {  
+      color: var(--text-light);  
+      font-size: 0.95rem;  
+      line-height: 1.7;  
+    }  
+
+    .package-toggle {  
+      display: flex;  
+      justify-content: center;  
+      gap: 1rem;  
+      margin: 3rem 0 4rem;  
+      flex-wrap: wrap;  
+    }  
+
+    .toggle-btn {  
+      background: rgba(30, 30, 30, 0.5);  
+      border: 2px solid var(--border);  
+      color: var(--text-light);  
+      padding: 18px 36px;  
+      border-radius: var(--radius);  
+      font-weight: 700;  
+      font-size: 1rem;  
+      cursor: pointer;  
+      transition: var(--transition);  
+      display: flex;  
+      align-items: center;  
+      gap: 12px;  
+      font-family: 'Space Grotesk', sans-serif;  
+      backdrop-filter: blur(10px);  
+    }  
+
+    .toggle-btn.active {  
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));  
+      color: white;  
+      border-color: var(--primary);  
+      transform: translateY(-3px);  
+      box-shadow: 0 10px 30px rgba(56, 189, 248, 0.3);  
+    }  
+
+    .toggle-btn:hover:not(.active) {  
+      border-color: var(--primary);  
+      color: var(--text);  
+      transform: translateY(-3px);  
+      background: rgba(56, 189, 248, 0.1);  
+    }  
+
+    /* Premium Bot Toggle - Kuning hanya saat aktif */
+    .toggle-btn[data-package="premium-bot"].active {
+      background: linear-gradient(135deg, var(--promo), var(--promo-dark));
+      border-color: var(--promo);
+      box-shadow: 0 10px 30px rgba(245, 158, 11, 0.3);
+    }
+
+    .toggle-btn[data-package="premium-bot"]:hover:not(.active) {
+      border-color: var(--promo);
+      background: rgba(245, 158, 11, 0.1);
+    }
+    
+    /* Toggle Produk Lainnya - Biru */
+    .toggle-btn[data-package="produk-lainnya"].active {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      border-color: var(--primary);
+      box-shadow: 0 10px 30px rgba(56, 189, 248, 0.3);
+    }
+    
+    /* Hapus semua efek border berwarna pada container paket - semua container menggunakan border default */
+    #premium-bot-package.active,
+    #panel-package.active,
+    #murid-package.active,
+    #vps-nat-package.active,
+    #sewa-bot-package.active,
+    #produk-lainnya-package.active {
+      border-top: none;
+      border-bottom: none;
+      padding-top: 0;
+      padding-bottom: 0;
+      margin-top: 0;
+      margin-bottom: 0;
+    }
+    
+    /* Style untuk kartu - semua border default abu-abu, hover berubah sesuai warna masing-masing kategori */
+    .package-card {
+      border-color: var(--border);
+    }
+    
+    .package-card:hover {
+      border-color: var(--primary);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+    }
+    
+    /* Kartu premium hover border kuning */
+    .package-card.premium-card:hover {
+      border-color: var(--promo);
+    }
+    
+    /* Hapus semua border berwarna otomatis pada kartu featured */
+    .package-card.featured {
+      border: 2px solid var(--border);
+      transform: scale(1.05);
+    }
+    
+    .package-card.featured:hover {
+      border-color: var(--primary);
+      transform: scale(1.05) translateY(-10px);
+    }
+    
+    .package-card.premium-card.featured {
+      border: 2px solid var(--border);
+    }
+    
+    .package-card.premium-card.featured:hover {
+      border: 2px solid var(--promo);
+    }
+    
+    /* Warna elemen dalam kartu premium */
+    .package-card.premium-card .package-name i {
+      color: var(--promo);
+    }
+
+    .package-card.premium-card .price {
+      color: var(--promo);
+      text-shadow: 0 0 20px rgba(245, 158, 11, 0.3);
+    }
+
+    .package-card.premium-card .buy-btn {
+      background: linear-gradient(135deg, var(--promo), var(--promo-dark));
+      box-shadow: 0 5px 20px rgba(245, 158, 11, 0.3);
+    }
+
+    .package-card.premium-card .buy-btn:hover:not(.disabled) {
+      box-shadow: 0 10px 30px rgba(245, 158, 11, 0.5);
+    }
+
+    .package-card.premium-card .package-specs i {
+      color: var(--promo);
+    }
+
+    .package-card.premium-card .package-badge {
+      background: linear-gradient(135deg, var(--promo), var(--promo-dark));
+    }
+
+    .toggle-btn i {  
+      font-size: 1.2rem;  
+    }  
+
+    .package-container {  
+      display: none;  
+      animation: fadeIn 0.5s ease;  
+    }  
+
+    @keyframes fadeIn {  
+      from {  
+        opacity: 0;  
+        transform: translateY(30px);  
+      }  
+      to {  
+        opacity: 1;  
+        transform: translateY(0);  
+      }  
+    }  
+
+    .package-container.active {  
+      display: block;  
+    }  
+
+    .packages {  
+      display: grid;  
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));  
+      gap: var(--gap);  
+    }  
+
+    .package-card {  
+      background: var(--card);  
+      border-radius: var(--radius);  
+      padding: var(--pad);  
+      border: 1px solid var(--border);  
+      transition: var(--transition);  
+      position: relative;  
+      display: flex;  
+      flex-direction: column;  
+      backdrop-filter: blur(40px);  
+      -webkit-backdrop-filter: blur(40px);  
+    }  
+
+    .package-badge {  
+      position: absolute;  
+      top: 20px;  
+      right: 20px;  
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));  
+      color: white;  
+      padding: 6px 18px;  
+      border-radius: 50px;  
+      font-size: 0.8rem;  
+      font-weight: 700;  
+      font-family: 'Space Grotesk', sans-serif;  
+      box-shadow: 0 5px 15px rgba(56, 189, 248, 0.3);  
+    }  
+
+    .package-name {  
+      font-family: 'Space Grotesk', sans-serif;  
+      font-size: 1.6rem;  
+      font-weight: 700;  
+      margin-bottom: 0.5rem;  
+      color: var(--text);  
+      display: flex;  
+      align-items: center;  
+      gap: 10px;  
+    }  
+
+    .package-name i {  
+      color: var(--primary);  
+      font-size: 1.4rem;  
+    }  
+
+    .package-description {  
+      color: var(--text-light);  
+      margin-bottom: 1.5rem;  
+      font-size: 0.9rem;  
+      line-height: 1.6;  
+    }  
+
+    .package-specs {  
+      list-style: none;  
+      margin-bottom: 2rem;  
+      flex-grow: 1;  
+    }  
+
+    .package-specs li {  
+      display: flex;  
+      align-items: center;  
+      gap: 12px;  
+      padding: 12px 0;  
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);  
+    }  
+
+    .package-specs li:last-child {  
+      border-bottom: none;  
+    }  
+
+    .package-specs i {  
+      color: var(--primary);  
+      width: 20px;  
+      font-size: 1.1rem;  
+    }  
+
+    .price {  
+      font-family: 'Space Grotesk', sans-serif;  
+      font-size: 3rem;  
+      font-weight: 800;  
+      color: var(--primary);  
+      margin-bottom: 1.5rem;  
+      text-shadow: 0 0 20px rgba(56, 189, 248, 0.3);  
+    }  
+
+    .price-period {  
+      font-size: 1rem;  
+      color: var(--text-light);  
+      font-weight: 400;  
+    }  
+
+    .buy-btn {  
+      display: block;  
+      width: 100%;  
+      text-align: center;  
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));  
+      color: white;  
+      padding: 18px;  
+      border-radius: var(--radius);  
+      text-decoration: none;  
+      font-weight: 700;  
+      font-size: 1rem;  
+      border: none;  
+      cursor: pointer;  
+      transition: var(--transition);  
+      display: flex;  
+      align-items: center;  
+      justify-content: center;  
+      gap: 10px;  
+      font-family: 'Space Grotesk', sans-serif;  
+      box-shadow: 0 5px 20px rgba(56, 189, 248, 0.3);  
+      border: 1px solid rgba(255, 255, 255, 0.1);  
+    }  
+
+    .buy-btn:hover:not(.disabled) {  
+      transform: translateY(-3px);  
+      box-shadow: 0 10px 30px rgba(56, 189, 248, 0.5);  
+    }  
+
+    .buy-btn.disabled {  
+      background: var(--err);  
+      cursor: not-allowed;  
+      opacity: 0.7;  
+      transform: none !important;  
+      box-shadow: none;  
+    }  
+
+    .buy-btn.disabled i {  
+      color: white !important;  
+    }  
+
+    .faq-container {  
+      max-width: 800px;  
+      margin: 3rem auto 0;  
+    }  
+
+    .faq-item {  
+      background: var(--card);  
+      border-radius: var(--radius);  
+      margin-bottom: 1rem;  
+      overflow: hidden;  
+      border: 1px solid var(--border);  
+      transition: var(--transition);  
+      backdrop-filter: blur(40px);  
+    }  
+
+    .faq-item:hover {  
+      border-color: var(--promo);  
+    }  
+
+    .faq-question {  
+      width: 100%;  
+      background: none;  
+      border: none;  
+      padding: 1.5rem;  
+      text-align: left;  
+      color: var(--text);  
+      font-size: 1.1rem;  
+      font-weight: 600;  
+      display: flex;  
+      justify-content: space-between;  
+      align-items: center;  
+      cursor: pointer;  
+      font-family: 'Space Grotesk', sans-serif;  
+    }  
+
+    .faq-question i {  
+      transition: transform 0.3s;  
+      color: var(--primary);  
+    }  
+
+    .faq-item.active .faq-question i {  
+      transform: rotate(180deg);  
+    }  
+
+    .faq-answer {  
+      padding: 0 1.5rem;  
+      max-height: 0;  
+      overflow: hidden;  
+      transition: max-height 0.3s ease;  
+    }  
+
+    .faq-item.active .faq-answer {  
+      padding-bottom: 1.5rem;  
+      max-height: 500px;  
+    }  
+
+    .faq-answer p {  
+      color: var(--text-light);  
+      line-height: 1.8;  
+    }  
+
+    .footer {  
+      background: rgba(0, 0, 0, 0.3);  
+      padding: 4rem 0 2rem;  
+      text-align: center;  
+      border-top: 1px solid var(--border);  
+      backdrop-filter: blur(10px);  
+    }  
+
+    .footer-logo {  
+      font-family: 'Space Grotesk', sans-serif;  
+      font-size: 2.5rem;  
+      font-weight: 800;  
+      margin-bottom: 1.5rem;  
+      color: var(--text);  
+    }  
+
+    .footer-logo span {  
+      background: linear-gradient(135deg, var(--primary), var(--secondary));  
+      -webkit-background-clip: text;  
+      background-clip: text;  
+      color: transparent;  
+    }  
+
+    .footer p {  
+      color: var(--text-light);  
+      margin-bottom: 2rem;  
+      max-width: 500px;  
+      margin: 0 auto 2rem;  
+      line-height: 1.8;  
+    }  
+
+    .social-links {  
+      display: flex;  
+      justify-content: center;  
+      gap: 1.5rem;  
+      margin: 2rem 0 3rem;  
+    }  
+
+    .social-links a {  
+      width: 55px;  
+      height: 55px;  
+      background: var(--card);  
+      border-radius: 16px;  
+      display: flex;  
+      align-items: center;  
+      justify-content: center;  
+      color: var(--text);  
+      text-decoration: none;  
+      font-size: 1.3rem;  
+      transition: var(--transition);  
+      border: 1px solid var(--border);  
+      backdrop-filter: blur(10px);  
+    }  
+
+    .social-links a:hover {  
+      background: var(--primary);  
+      color: white;  
+      transform: translateY(-5px) scale(1.1);  
+      border-color: var(--primary);  
+      box-shadow: 0 10px 25px rgba(56, 189, 248, 0.3);  
+    }  
+
+    .copyright {  
+      color: var(--text-light);  
+      font-size: 0.9rem;  
+      margin-top: 2rem;  
+    }  
+
+    .back-to-top {  
+      position: fixed;  
+      bottom: 30px;  
+      right: 30px;  
+      width: 55px;  
+      height: 55px;  
+      background: var(--primary);  
+      color: white;  
+      border-radius: 16px;  
+      display: flex;  
+      align-items: center;  
+      justify-content: center;  
+      text-decoration: none;  
+      opacity: 0;  
+      transform: translateY(20px);  
+      transition: var(--transition);  
+      z-index: 100;  
+      border: none;  
+      cursor: pointer;  
+      box-shadow: 0 5px 20px rgba(56, 189, 248, 0.3);  
+      backdrop-filter: blur(10px);  
+      border: 1px solid rgba(255, 255, 255, 0.1);  
+    }  
+
+    .back-to-top.visible {  
+      opacity: 1;  
+      transform: translateY(0);  
+    }  
+
+    .back-to-top:hover {  
+      transform: translateY(-5px) scale(1.1);  
+      box-shadow: 0 10px 30px rgba(56, 189, 248, 0.5);  
+    }  
+
+    .fade-in {  
+      opacity: 0;  
+      transform: translateY(30px);  
+      transition: opacity 0.8s ease, transform 0.8s ease;  
+    }  
+
+    .fade-in.visible {  
+      opacity: 1;  
+      transform: translateY(0);  
+    }  
+
+    .contact-modal {  
+      position: fixed;  
+      top: 0;  
+      left: 0;  
+      width: 100%;  
+      height: 100%;  
+      display: flex;  
+      align-items: center;  
+      justify-content: center;  
+      z-index: 99999;  
+      padding: 20px;  
+    }  
+
+    .modal-overlay {  
+      position: absolute;  
+      top: 0;  
+      left: 0;  
+      width: 100%;  
+      height: 100%;  
+      background: rgba(0, 0, 0, 0.8);  
+      backdrop-filter: blur(10px);  
+    }  
+
+    .modal-content {  
+      background: var(--card);  
+      border-radius: var(--radius);  
+      padding: 2.5rem;  
+      width: 100%;  
+      max-width: 500px;  
+      position: relative;  
+      z-index: 2;  
+      border: 1px solid var(--border);  
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);  
+      animation: modalAppear 0.3s ease;  
+      backdrop-filter: blur(40px);  
+    }  
+
+    @keyframes modalAppear {  
+      from {  
+        opacity: 0;  
+        transform: translateY(-20px) scale(0.95);  
+      }  
+      to {  
+        opacity: 1;  
+        transform: translateY(0) scale(1);  
+      }  
+    }  
+
+    .modal-header {  
+      display: flex;  
+      justify-content: space-between;  
+      align-items: center;  
+      margin-bottom: 1.5rem;  
+      padding-bottom: 1.5rem;  
+      border-bottom: 1px solid var(--border);  
+    }  
+
+    .modal-header h3 {  
+      font-family: 'Space Grotesk', sans-serif;  
+      font-size: 1.6rem;  
+      color: var(--text);  
+    }  
+
+    .modal-close {  
+      background: none;  
+      border: none;  
+      color: var(--text-light);  
+      font-size: 1.3rem;  
+      cursor: pointer;  
+      transition: var(--transition);  
+      width: 45px;  
+      height: 45px;  
+      border-radius: 12px;  
+      display: flex;  
+      align-items: center;  
+      justify-content: center;  
+      background: rgba(255, 255, 255, 0.05);  
+    }  
+
+    .modal-close:hover {  
+      background: rgba(239, 68, 68, 0.1);  
+      color: var(--err);  
+      transform: rotate(90deg);  
+    }  
+
+    .modal-package-info {  
+      background: rgba(56, 189, 248, 0.1);  
+      padding: 1.5rem;  
+      border-radius: 16px;  
+      margin-bottom: 2rem;  
+      border-left: 4px solid var(--primary);  
+    }  
+
+    .modal-package-info strong {  
+      color: var(--primary);  
+    }  
+
+    .contact-options {  
+      display: flex;  
+      flex-direction: column;  
+      gap: 1.2rem;  
+    }  
+
+    .contact-option {  
+      display: flex;  
+      align-items: center;  
+      padding: 1.2rem;  
+      border-radius: 16px;  
+      text-decoration: none;  
+      transition: var(--transition);  
+      border: 1px solid var(--border);  
+      background: rgba(255, 255, 255, 0.05);  
+    }  
+
+    .contact-option:hover {  
+      transform: translateY(-5px);  
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);  
+    }  
+
+    .whatsapp-option:hover {  
+      border-color: #25D366;  
+      background: rgba(37, 211, 102, 0.1);  
+    }  
+
+    .telegram-owner-option:hover {  
+      border-color: #229ED9;  
+      background: rgba(34, 158, 217, 0.1);  
+    }  
+
+    .telegram-bot-option:hover {  
+      border-color: #0088cc;  
+      background: rgba(0, 136, 204, 0.1);  
+    }  
+
+    .option-icon {  
+      width: 55px;  
+      height: 55px;  
+      border-radius: 16px;  
+      display: flex;  
+      align-items: center;  
+      justify-content: center;  
+      margin-right: 1.2rem;  
+      font-size: 1.6rem;  
+      background: rgba(255, 255, 255, 0.1);  
+    }  
+
+    .whatsapp-option .option-icon {  
+      background: rgba(37, 211, 102, 0.1);  
+      color: #25D366;  
+    }  
+
+    .telegram-owner-option .option-icon {  
+      background: rgba(34, 158, 217, 0.1);  
+      color: #229ED9;  
+    }  
+
+    .telegram-bot-option .option-icon {  
+      background: rgba(0, 136, 204, 0.1);  
+      color: #0088cc;  
+    }  
+
+    .option-text h4 {  
+      font-family: 'Space Grotesk', sans-serif;  
+      font-size: 1.2rem;  
+      color: var(--text);  
+      margin-bottom: 0.25rem;  
+    }  
+
+    .option-text p {  
+      font-size: 0.9rem;  
+      color: var(--text-light);  
+    }
+
+    @media (max-width: 768px) {  
+      .hamburger {  
+        display: flex;  
+        align-items: center;  
+        justify-content: center;  
+      }  
+
+      .nav-menu {  
+        position: fixed;  
+        top: 80px;  
+        left: 0;  
+        width: 100%;  
+        background: rgba(10, 10, 10, 0.95);  
+        backdrop-filter: blur(25px);  
+        flex-direction: column;  
+        padding: 2rem;  
+        gap: 1rem;  
+        transform: translateY(-100%);  
+        opacity: 0;  
+        visibility: hidden;  
+        transition: var(--transition);  
+        border-bottom: 1px solid var(--border);  
+        z-index: 999;  
+      }  
+
+      .nav-menu.active {  
+        transform: translateY(0);  
+        opacity: 1;  
+        visibility: visible;  
+      }  
+
+      .nav-cta {  
+        display: none;  
+      }  
+
+      .hero {  
+        padding: 120px 0 50px;  
+      }  
+
+      .hero-badges {  
+        flex-direction: column;  
+        align-items: center;  
+      }  
+
+      .package-toggle {  
+        flex-direction: column;  
+        gap: 0.8rem;  
+      }  
+
+      .toggle-btn {  
+        width: 100%;  
+        justify-content: center;  
+      }  
+
+      .package-card.featured {  
+        transform: none;  
+      }  
+
+      .package-card.featured:hover {  
+        transform: translateY(-10px);  
+      }  
+
+      .modal-content {  
+        padding: 1.5rem;  
+      }
+    }  
+
+    @media (max-width: 480px) {  
+      .packages {  
+        grid-template-columns: 1fr;  
+      }  
+
+      .feature-card {  
+        padding: 1.5rem;  
+      }  
+
+      .hero-title {  
+        font-size: 2.5rem;  
+      }  
+
+      .section-title {  
+        font-size: 2rem;  
+      }  
+
+      .price {  
+        font-size: 2.5rem;  
+      }  
+
+      .contact-option {  
+        flex-direction: column;  
+        text-align: center;  
+        padding: 1.5rem 1rem;  
+      }  
+
+      .option-icon {  
+        margin-right: 0;  
+        margin-bottom: 1rem;  
+      }  
+    }  
+
+    ::-webkit-scrollbar {  
+      width: 10px;  
+    }  
+
+    ::-webkit-scrollbar-track {  
+      background: #0a0a0a;  
+    }  
+
+    ::-webkit-scrollbar-thumb {  
+      background: linear-gradient(180deg, var(--primary), var(--secondary));  
+      border-radius: 10px;  
+    }  
+
+    ::selection {  
+      background-color: var(--primary);  
+      color: white;  
+    }  
+  </style>  
+</head>  
+<body>  
+  <div id="vanta-bg"></div>  
+  <div class="bg-overlay"></div>  
+
+  <div class="preloader">  
+    <div class="loader-text">  
+      <span class="loader-deline">Renn</span><span class="loader-cloud">Store</span>  
+    </div>  
+  </div>  
+
+  <nav class="glass-nav" id="navbar">  
+    <div class="container">  
+      <div class="nav-container">  
+        <a href="#" class="nav-logo">  
+          <div class="nav-logo-icon">  
+            <i class="fas fa-cloud"></i>  
+          </div>  
+          Renn<span>Store</span>  
+        </a>  
+        <ul class="nav-menu" id="nav-menu">  
+          <li><a href="#home" class="nav-link">Beranda</a></li>  
+          <li><a href="#features" class="nav-link">Fitur</a></li>  
+          <li><a href="#pricing" class="nav-link">Paket</a></li>  
+          <li><a href="#faq" class="nav-link">FAQ</a></li>  
+          <li><a href="https://whatsapp.com/channel/0029VbC2vQ7ADTOI83LL4k2V" class="nav-link" target="_blank">Channel</a></li>  
+        </ul>  
+        
+        <div class="nav-controls">  
+          <a href="#pricing" class="nav-cta">Mulai Sekarang</a>  
+          <button class="hamburger" id="hamburger">  
+            <i class="fas fa-bars"></i>  
+          </button>  
+        </div>  
+      </div>  
+    </div>  
+  </nav>  
+
+  <header class="hero" id="home">  
+    <div class="container">  
+      <div class="hero-badge animate__animated animate__fadeInDown">  
+        <i class="fas fa-bolt"></i>  
+        <span>Pterodactyl Premium Hosting</span>  
+      </div>  
+      <h1 class="hero-title animate__animated animate__fadeInUp">Solusi Panel Pterodactyl Terbaik</h1>  
+      <p class="hero-subtitle animate__animated animate__fadeInUp animate__delay-1s">Nikmati pengalaman hosting yang smooth dengan performa optimal dan dukungan teknis yang responsif untuk kebutuhan server Anda.</p>  
+    </div>  
+  </header>  
+
+  <main>  
+    <section id="features">  
+      <div class="container">  
+        <h2 class="section-title fade-in">Keunggulan Layanan <span>Kami</span></h2>  
+        <p class="section-subtitle fade-in">Kami memberikan yang terbaik untuk mendukung project Anda dengan berbagai kelebihan unggulan.</p>  
+
+        <div class="features-grid">  
+          <div class="feature-card fade-in">  
+            <div class="feature-icon"><i class="fas fa-tachometer-alt"></i></div>  
+            <h3>Server Super Cepat</h3>  
+            <p>Ditenagai oleh processor AMD EPYC yang memberikan kecepatan akses data yang luar biasa.</p>  
+          </div>  
+            
+          <div class="feature-card fade-in" style="transition-delay: 0.1s">  
+            <div class="feature-icon"><i class="fas fa-headset"></i></div>  
+            <h3>Bantuan Teknis 24 Jam</h3>  
+            <p>Tim support kami selalu siap membantu kapanpun Anda butuhkan.</p>  
+          </div>  
+            
+          <div class="feature-card fade-in" style="transition-delay: 0.2s">  
+            <div class="feature-icon"><i class="fas fa-cogs"></i></div>  
+            <h3>Panel User-Friendly</h3>  
+            <p>Kelola server dengan mudah melalui panel Pterodactyl yang modern.</p>  
+          </div>  
+            
+          <div class="feature-card fade-in" style="transition-delay: 0.3s">  
+            <div class="feature-icon"><i class="fas fa-network-wired"></i></div>  
+            <h3>Koneksi Stabil</h3>  
+            <p>Jaringan berkualitas tinggi dengan latensi rendah untuk pengalaman terbaik.</p>  
+          </div>  
+        </div>  
+      </div>  
+    </section>  
+
+    <section id="pricing">  
+      <div class="container">  
+        <h2 class="section-title fade-in">Paket Layanan <span>Terjangkau</span></h2>  
+        <p class="section-subtitle fade-in">Pilih paket yang sesuai dengan kebutuhan Anda. Dapatkan performa optimal dengan harga bersahabat.</p>  
+
+        <div class="package-toggle fade-in">  
+          <button class="toggle-btn active" data-package="panel">  
+            <i class="fas fa-server"></i> Panel Pterodactyl  
+          </button>  
+          <button class="toggle-btn" data-package="murid">
+            <i class="fas fa-graduation-cap"></i> Join Murid
+          </button>
+          <button class="toggle-btn" data-package="vps-nat">
+            <i class="fas fa-code"></i> Script
+          </button>
+          <button class="toggle-btn sewa-bot" data-package="sewa-bot">
+            <i class="fab fa-whatsapp"></i> Sewa Bot WhatsApp
+          </button>
+          <button class="toggle-btn" data-package="premium-bot">
+            <i class="fas fa-crown"></i> Premium Bot WhatsApp
+          </button>
+          <!-- TOMBOL PRODUK LAINNYA WARNA BIRU -->
+          <button class="toggle-btn" data-package="produk-lainnya">
+            <i class="fas fa-store"></i> Produk Lainnya
+          </button>
+        </div>
+        
+        <div id="panel-package" class="package-container active">  
+          <div class="packages">  
+            <div class="package-card fade-in">  
+              <h3 class="package-name"><i class="fas fa-server"></i> Paket basic</h3>  
+              <p class="package-description">Cocok untuk bot dengan traffic kecil</p>  
+              <ul class="package-specs">  
+                <li><i class="fas fa-memory"></i> 3GB RAM</li>  
+                <li><i class="fas fa-hdd"></i> 9GB Disk Space</li>  
+                <li><i class="fas fa-microchip"></i> 100% CPU</li>   
+              </ul>  
+              <p class="price">Rp3.000<span class="price-period">/ Bulan</span></p>  
+              <button class="buy-btn" data-paket-id="panel-1">  
+                <i class="fas fa-shopping-cart"></i> Pesan Sekarang  
+              </button>  
+            </div>   
+          
+            <div class="package-card fade-in" style="transition-delay: 0.1s">  
+              <h3 class="package-name"><i class="fas fa-server"></i> Paket standar</h3>  
+              <p class="package-description">Cocok untuk bot menengah dengan traffic sedang</p>  
+              <ul class="package-specs">  
+                <li><i class="fas fa-memory"></i> 5GB RAM</li>  
+                <li><i class="fas fa-hdd"></i> 12GB Disk Space</li>  
+                <li><i class="fas fa-microchip"></i> 150% CPU</li>   
+              </ul>  
+              <p class="price">Rp5.000<span class="price-period">/ Bulan</span></p>  
+              <button class="buy-btn" data-paket-id="panel-2">  
+                <i class="fas fa-shopping-cart"></i> Pesan Sekarang  
+              </button>  
+            </div>  
+
+            <div class="package-card fade-in" style="transition-delay: 0.2s">  
+              <h3 class="package-name"><i class="fas fa-server"></i> Paket Pro</h3>  
+              <p class="package-description">Pilihan tepat untuk bot dengan performa optimal</p>  
+              <ul class="package-specs">  
+                <li><i class="fas fa-memory"></i> 8GB RAM</li>  
+                <li><i class="fas fa-hdd"></i> 15GB Disk Space</li>  
+                <li><i class="fas fa-microchip"></i> 200% CPU</li>   
+              </ul>  
+              <p class="price">Rp7.000<span class="price-period">/ Bulan</span></p>  
+              <button class="buy-btn" data-paket-id="panel-3">  
+                <i class="fas fa-shopping-cart"></i> Pesan Sekarang  
+              </button>  
+            </div>  
+
+            <div class="package-card fade-in" style="transition-delay: 0.3s">  
+              <h3 class="package-name"><i class="fas fa-server"></i> Paket Ultimate</h3>  
+              <p class="package-description">Untuk kebutuhan yang membutuhkan resource lebih</p>  
+              <ul class="package-specs">  
+                <li><i class="fas fa-memory"></i> UNLIMITED RAM</li>  
+                <li><i class="fas fa-hdd"></i> UNLIMITED Disk Space</li>  
+                <li><i class="fas fa-microchip"></i> UNLIMITED CPU</li>  
+              </ul>  
+              <p class="price">Rp 8.000<span class="price-period">/ Bulan</span></p>  
+              <button class="buy-btn" data-paket-id="panel-4">  
+                <i class="fas fa-shopping-cart"></i> Pesan Sekarang  
+              </button>  
+            </div>  
+          </div>  
+        </div>  
+          
+        <div id="murid-package" class="package-container">  
+          <div class="packages">  
+            <div class="package-card fade-in">  
+              <h3 class="package-name"><i class="fas fa-graduation-cap"></i>Murid Banned WhatsApp</h3>  
+              <p class="package-description">Cocok untuk belajar banned target WhatsApp.</p>  
+              <ul class="package-specs">  
+                <li><i class="fas fa-ban"></i> BISA BANED NOMOR RIPER, MANTAN, GURU, AUTO MOKAD KARNA LU SEPUH BANEDNYA</li>  
+                <li><i class="fas fa-video"></i> full pengajaran pakai video</li>  
+                <li><i class="fas fa-ban"></i> DAPAT APK CEK BAND</li>  
+                <li><i class="fas fa-ban"></i> DAPAT WHATSAPP FC</li>
+                <li><i class="fas fa-ban"></i> TEKS ANTI AMPAS/COLONG</li>
+                <li><i class="fas fa-ban"></i> BISA PAKE NO OLD/FRESH</li>
+                <li><i class="fas fa-ban"></i> ANTI GIMMICK PASTI NYA NO KORBAN AUTO MOKAD</li>
+                <li><i class="fas fa-ban"></i> KORBAN TIDAK AKAN BISA MENGAKSES NOMOR TELEPON NYA KEMBALI</li>
+                <li><i class="fas fa-ban"></i> TUTOR BAND NYA GAMPANG DAN MUDAH DI PAHAMI</li>
+                <li><i class="fas fa-ban"></i> BISA OPEN JASA BAND</li>
+                <li><i class="fas fa-ban"></i> BALIK MODAL? PASTINYA</li>
+                <li><i class="fas fa-book"></i>
+                full bimbingan</li>
+              </ul>  
+              <p class="price">Rp15.000<span class="price-period">/ Permanen</span></p>  
+              <button class="buy-btn" data-paket-id="vps-1">  
+                <i class="fas fa-shopping-cart"></i> Pesan Sekarang  
+              </button>  
+            </div>  
+
+            <div class="package-card fade-in" style="transition-delay: 0.1s">  
+              <h3 class="package-name"><i class="fas fa-graduation-cap"></i> Murid Unbanned</h3>  
+              <p class="package-description">Belajar metode unbanned WhatsApp dengan panduan.</p>  
+              <ul class="package-specs">  
+                <li><i class="fas fa-unlock"></i> methods banyak</li>  
+                <li><i class="fas fa-unlock"></i> dapat apk banding</li>  
+                <li><i class="fas fa-video"></i> dpat tutor unban berupa video</li>
+                <li><i class="fas fa-book"></i> full bimbingan</li>
+              </ul>  
+              <p class="price">Rp20.000<span class="price-period">/ Permanen</span></p>  
+              <button class="buy-btn" data-paket-id="vps-2">  
+                <i class="fas fa-shopping-cart"></i> Pesan Sekarang  
+              </button>  
+            </div>  
+
+            <div class="package-card fade-in" style="transition-delay: 0.2s">
+              <h3 class="package-name"><i class="fas fa-graduation-cap"></i> Murid Sadap</h3>  
+              <p class="package-description">Di rancang untuk menyadap target dengat banyak jenis.</p>  
+              <ul class="package-specs">
+                <li><i class="fas fa-desktop"></i> apk ada banyak</li>  
+                <li><i class="fas fa-desktop"></i> base hack galery</li>  
+                <li><i class="fas fa-desktop"></i> apk phisink sadap</li> 
+                <li><i class="fas fa-desktop"></i> bot sadap: camera,akun game,discrod</li> 
+                <li><i class="fas fa-book"></i> full bimbingan</li>
+              </ul>  
+              <p class="price">Rp10.000<span class="price-period">/ Permanen</span></p>  
+              <button class="buy-btn" data-paket-id="vps-3">  
+                <i class="fas fa-shopping-cart"></i> Pesan Sekarang  
+              </button>  
+            </div>  
+
+            <div class="package-card fade-in" style="transition-delay: 0.2s">
+              <h3 class="package-name"><i class="fas fa-graduation-cap"></i> Murid Ransomware gb 1</h3>  
+              <p class="package-description">Di rancang untuk mengunci hp target</p>  
+              <ul class="package-specs">
+                <li><i class="fas fa-lock"></i> apk ransom banyak jenis</li>  
+                <li><i class="fas fa-lock"></i> ada apk ransom X music</li>  
+                <li><i class="fas fa-book"></i> full bimbingan</li>
+              </ul>  
+              <p class="price">Rp5.000<span class="price-period">/ Permanen</span></p>  
+              <button class="buy-btn" data-paket-id="vps-3">  
+                <i class="fas fa-shopping-cart"></i> Pesan Sekarang  
+              </button>  
+            </div>  
+
+            <div class="package-card fade-in" style="transition-delay: 0.2s">
+              <h3 class="package-name"><i class="fas fa-graduation-cap"></i> Murid Ransomware gb 2</h3>  
+              <p class="package-description">Di rancang untuk mengunci hp target</p>  
+              <ul class="package-specs">
+                <li><i class="fas fa-lock"></i> sound seram</li>  
+                <li><i class="fas fa-book"></i> full bimbingan</li>
+              </ul>  
+              <p class="price">Rp10.000<span class="price-period">/ Permanen</span></p>  
+              <button class="buy-btn" data-paket-id="vps-3">  
+                <i class="fas fa-shopping-cart"></i> Pesan Sekarang  
+              </button>  
+            </div>  
+
+            <div class="package-card fade-in" style="transition-delay: 0.2s">   
+              <h3 class="package-name"><i class="fas fa-graduation-cap"></i> Murid logo</h3>  
+              <p class="package-description">Cocok yang ingin buat logo tapi gk ada bahannya.</p>  
+              <ul class="package-specs">  
+                <li><i class="fas fa-gem"></i> bahan logo prem</li>  
+                <li><i class="fas fa-font"></i> bahan logo font</li>  
+                <li><i class="fas fa-video"></i> tutor video:logo set sendiri</li>  
+                <li><i class="fas fa-video"></i> full tutor vt,gambar logo</li>  
+                <li><i class="fas fa-tools"></i> cara pasang plp full tutor</li>
+                <li><i class="fas fa-book"></i> full bimbingan </li>
+              </ul>  
+              <p class="price">Rp5.000<span class="price-period">/ Permanen</span></p>  
+              <button class="buy-btn" data-paket-id="vps-5">
+                <i class="fas fa-shopping-cart"></i> Pesan Sekarang  
+              </button>  
+            </div>  
+          </div>  
+        </div> 
+        
+        <div id="vps-nat-package" class="package-container">  
+          <div class="packages">  
+            <div class="package-card fade-in">  
+              <h3 class="package-name"><i class="fas fa-code"></i> Script-Selfbot-Multidevice-V4-1</h3>  
+              <p class="package-description">Scipt cocok buat jaga group WhatsApp atau main game</p>  
+              <ul class="package-specs">  
+                <li><i class="fas fa-shield-alt"></i> menggunakan sistem securty</li>  
+                <li><i class="fas fa-puzzle-piece"></i> Type case, mudah buat tambahin fitur</li>  
+                <li><i class="fas fa-hdd"></i> free panel 10gb</li>  
+                <li><i class="fas fa-times"></i> no update</li>
+              </ul>  
+              <p class="price">Rp15.000<span class="price-period">/ Permanen</span></p>  
+              <button class="buy-btn" data-paket-id="vps-nat-1">  
+                <i class="fas fa-shopping-cart"></i> Pesan Sekarang  
+              </button>  
+            </div>  
+
+            <div class="package-card fade-in" style="transition-delay: 0.1s">  
+              <h3 class="package-name"><i class="fas fa-code"></i> Script-Selfbot-Multidevice-V4-1</h3>  
+              <p class="package-description">Scipt cocok buat jaga group WhatsApp atau main gam</p>  
+              <ul class="package-specs">  
+                <li><i class="fas fa-shield-alt"></i> menggunakan sistem securty</li>  
+                <li><i class="fas fa-puzzle-piece"></i> Type case, mudah buat tambahin fitur</li>  
+                <li><i class="fas fa-hdd"></i> free panel 10gb</li>  
+                <li><i class="fas fa-check"></i> update sc</li>  
+              </ul>  
+              <p class="price">Rp20.000<span class="price-period">/ Permanen</span></p>  
+              <button class="buy-btn" data-paket-id="vps-nat-2">  
+                <i class="fas fa-shopping-cart"></i> Pesan Sekarang  
+              </button>  
+            </div>  
+
+            <div class="package-card fade-in" style="transition-delay: 0.2s">   
+              <h3 class="package-name"><i class="fas fa-code"></i> Script Ruby MD</h3>  
+              <p class="package-description">sc yg stabil menggunakan bailey whiskeysockets/baileys</p>  
+              <ul class="package-specs">  
+                <li><i class="fas fa-box"></i> esm only</li>  
+                <li><i class="fas fa-chart-bar"></i> total fitur 1200</li>  
+                <li><i class="fas fa-hdd"></i> free panel 10gb</li>  
+              </ul>  
+              <p class="price">Rp35.000<span class="price-period">/ Permanen</span></p>  
+              <button class="buy-btn" data-paket-id="vps-nat-3">  
+                <i class="fas fa-shopping-cart"></i> Pesan Sekarang  
+              </button>  
+            </div>  
+
+            <div class="package-card fade-in" style="transition-delay: 0.3s">  
+              <h3 class="package-name"><i class="fas fa-code"></i> Jaseb via tele</h3>  
+              <p class="package-description">cocok buat promosi kek banyak group dan user</p> 
+              <ul class="package-specs">
+                <li><i class="fas fa-box"></i> masuk gb free update</li>  
+                <li><i class="fas fa-bolt"></i> ukuran script ringan</li>
+                <li><i class="fas fa-bullhorn"></i> bisa buat push saluran/gb</li>
+                <li><i class="fas fa-crown"></i> bisa open own dll</li>
+              </ul>  
+              <p class="price">Rp25.000<span class="price-period">/ Permanen</span></p>  
+              <button class="buy-btn" data-paket-id="vps-nat-4">  
+                <i class="fas fa-shopping-cart"></i> Pesan Sekarang  
+              </button>  
+            </div>  
+            
+            <div class="package-card fade-in" style="transition-delay: 0.3s">  
+              <h3 class="package-name"><i class="fas fa-code"></i> bot auto jpm</h3>  
+              <p class="package-description">cocok buat pushkontak kek banyak group</p>  
+              <p class="price">Rp3.000<span class="price-period">/ Seminggu</span></p>  
+              <button class="buy-btn" data-paket-id="vps-nat-5">  
+                <i class="fas fa-shopping-cart"></i> Pesan Sekarang  
+              </button>  
+            </div>  
+          </div>
+        </div>
+
+        <!-- PAKET SEWA BOT WHATSAPP -->
+        <div id="sewa-bot-package" class="package-container">  
+          <div class="packages">  
+            <div class="package-card sewa-bot-card fade-in">  
+              <h3 class="package-name"><i class="fab fa-whatsapp"></i> B R O N Z E</h3>  
+              <p class="package-description">Undang Bot ke Grup Nikmati Fitur otomatis yang disediakan oleh Bot dan atur kendali grup dengan mudah Spesifikasi Bermain Game & RPG Hidetag & Tagall HD/Remini Foto Anti Toxic Anti Tagsw Anti Link Grup lain Dan banyak fitur lainnya</p>  
+              <ul class="package-specs">  
+              </ul>  
+              <p class="price">Rp5.000<span class="price-period">/ 1 Minggu</span></p>  
+              <button class="buy-btn" data-paket-id="sewa-bot-1">  
+                <i class="fas fa-shopping-cart"></i> Pesan Sekarang  
+              </button>  
+            </div>  
+
+            <div class="package-card sewa-bot-card fade-in" style="transition-delay: 0.1s">  
+              <h3 class="package-name"><i class="fab fa-whatsapp"></i> B R O N Z E</h3>  
+              <p class="package-description">Undang Bot ke Grup Nikmati Fitur otomatis yang disediakan oleh Bot dan atur kendali grup dengan mudah Spesifikasi Bermain Game & RPG Hidetag & Tagall HD/Remini Foto Anti Toxic Anti Tagsw Anti Link Grup lain Dan banyak fitur lainnya</p>  
+              <ul class="package-specs">
+              </ul>  
+              <p class="price">Rp10.000<span class="price-period">/2Minggu</span></p>  
+              <button class="buy-btn" data-paket-id="sewa-bot-2">  
+                <i class="fas fa-shopping-cart"></i> Pesan Sekarang  
+              </button>  
+            </div>  
+
+            <div class="package-card sewa-bot-card fade-in" style="transition-delay: 0.2s">  
+              <h3 class="package-name"><i class="fab fa-whatsapp"></i> S I L V E R</h3>  
+              <p class="package-description">Undang Bot ke Grup Nikmati Fitur otomatis yang disediakan oleh Bot dan atur kendali grup dengan mudah Spesifikasi Bermain Game & RPG Hidetag & Tagall HD/Remini Foto Anti Toxic Anti Tagsw Anti Link Grup lain Dan banyak fitur lainnya</p>  
+              <ul class="package-specs">  
+                <li><i class="fab fa-whatsapp"></i> Gratis premium 1 minggu untuk pembeli</li>  
+              </ul>  
+              <p class="price">Rp20.000<span class="price-period">/ 1Bulan</span></p>  
+              <button class="buy-btn" data-paket-id="sewa-bot-3">  
+                <i class="fas fa-shopping-cart"></i> Pesan Sekarang  
+              </button>  
+            </div>  
+
+            <div class="package-card sewa-bot-card fade-in" style="transition-delay: 0.3s">  
+              <h3 class="package-name"><i class="fab fa-whatsapp"></i> G O L D</h3>  
+              <p class="package-description">Undang Bot ke Grup Nikmati Fitur otomatis yang disediakan oleh Bot dan atur kendali grup dengan mudah Spesifikasi Bermain Game & RPG Hidetag & Tagall HD/Remini Foto Anti Toxic Anti Tagsw Anti Link Grup lain Dan banyak fitur lainnya</p>  
+              <ul class="package-specs">  
+                <li><i class="fas fa-cogs"></i> Gratis premium 1 bulan untuk pembeli</li>  
+              </ul>  
+              <p class="price">⚡FLASH SALE⚡ R̶p̶.̶4̶0̶.̶0̶0̶0 / Rp.25.000<span class="price-period">/ 3Bulan</span></p>  
+              <button class="buy-btn" data-paket-id="sewa-bot-4">  
+                <i class="fas fa-shopping-cart"></i> Pesan Sekarang  
+              </button>  
+            </div>
+
+            <div class="package-card sewa-bot-card fade-in" style="transition-delay: 0.4s">  
+              <h3 class="package-name"><i class="fab fa-whatsapp"></i> D I A M O N D</h3>  
+              <p class="package-description">Undang Bot ke Grup Nikmati Fitur otomatis yang disediakan oleh Bot dan atur kendali grup dengan mudah Spesifikasi Bermain Game & RPG Hidetag & Tagall HD/Remini Foto Anti Toxic Anti Tagsw Anti Link Grup lain Dan banyak fitur lainnya.</p>  
+              <ul class="package-specs">  
+                <li><i class="fas fa-crown"></i> Gratis Premium 6 Bulan Untuk Pembeli</li>  
+              </ul>  
+              <p class="price">Rp60.000<span class="price-period">/ 1Tahun</span></p>  
+              <button class="buy-btn" data-paket-id="sewa-bot-5">  
+                <i class="fas fa-shopping-cart"></i> Pesan Sekarang  
+              </button>  
+            </div>  
+          </div>  
+        </div>
+
+        <!-- PREMIUM BOT WHATSAPP -->
+        <div id="premium-bot-package" class="package-container">  
+          <div class="packages">  
+            <div class="package-card premium-card fade-in">  
+              <h3 class="package-name"><i class="fas fa-crown"></i> T R I A 𝘓 1</h3>  
+              <p class="package-description">👑 PREMIUM (VIP) 👑 Spesifikasi • Unlimited Limit • Akses Private Chat • Unlock Semua Fitur • HD/Remini Foto • NSFW (18+) • removebg • Bikin KTP (template foto)</p>  
+              <ul class="package-specs">  
+              </ul>  
+              <p class="price">Rp3.000<span class="price-period">/ 5 Hari</span></p>  
+              <button class="buy-btn" data-paket-id="premium-1">  
+                <i class="fas fa-shopping-cart"></i> Pesan Sekarang  
+              </button>  
+            </div>  
+
+            <div class="package-card premium-card fade-in" style="transition-delay: 0.1s">  
+              <h3 class="package-name"><i class="fas fa-crown"></i> T R I A 𝘓 2</h3>  
+              <p class="package-description">👑 PREMIUM (VIP) 👑 Spesifikasi • Unlimited Limit • Akses Private Chat • Unlock Semua Fitur • HD/Remini Foto • NSFW (18+) • removebg • Bikin KTP (template foto)</p>  
+              <ul class="package-specs">  
+              </ul>  
+              <p class="price">Rp4.000<span class="price-period">/ 7 Hari</span></p>  
+              <button class="buy-btn" data-paket-id="premium-2">  
+                <i class="fas fa-shopping-cart"></i> Pesan Sekarang  
+              </button>  
+            </div>  
+
+            <div class="package-card premium-card fade-in" style="transition-delay: 0.2s">  
+              <h3 class="package-name"><i class="fas fa-crown"></i> B R O N Z E</h3>  
+              <p class="package-description">👑 PREMIUM (VIP) 👑 Spesifikasi • Unlimited Limit • Akses Private Chat • Unlock Semua Fitur • HD/Remini Foto • NSFW (18+) • removebg • Bikin KTP (template foto)</p>  
+              <ul class="package-specs">  
+              </ul>  
+              <p class="price">Rp5.000<span class="price-period">/ 2 Minggu</span></p>  
+              <button class="buy-btn" data-paket-id="premium-3">  
+                <i class="fas fa-shopping-cart"></i> Pesan Sekarang  
+              </button>  
+            </div>
+            
+            <div class="package-card premium-card fade-in">  
+              <h3 class="package-name"><i class="fas fa-crown"></i> S I L V E R</h3>  
+              <p class="package-description">👑 PREMIUM (VIP) 👑 Spesifikasi • Unlimited Limit • Akses Private Chat • Unlock Semua Fitur • HD/Remini Foto • NSFW (18+) • removebg • Bikin KTP (template foto)</p>  
+              <ul class="package-specs">  
+              </ul>  
+              <p class="price">Rp10.000<span class="price-period">/ 1 Bulan</span></p>  
+              <button class="buy-btn" data-paket-id="premium-4">  
+                <i class="fas fa-shopping-cart"></i> Pesan Sekarang  
+              </button>  
+            </div>
+            
+            <div class="package-card premium-card fade-in">  
+              <h3 class="package-name"><i class="fas fa-crown"></i> G O L D</h3>  
+              <p class="package-description">👑 PREMIUM (VIP) 👑 Spesifikasi • Unlimited Limit • Akses Private Chat • Unlock Semua Fitur • HD/Remini Foto • NSFW (18+) • removebg • Bikin KTP (template foto)</p>  
+              <ul class="package-specs">  
+              </ul>  
+             <p class="price">⚡FLASH SALE⚡ R̶p̶.̶2̶5̶.̶0̶0̶0 / Rp.15.000<span class="price-period">/ 3Bulan</span></p>  
+              <button class="buy-btn" data-paket-id="premium-5">  
+                <i class="fas fa-shopping-cart"></i> Pesan Sekarang  
+              </button>  
+            </div>
+            
+            <div class="package-card premium-card fade-in">  
+              <h3 class="package-name"><i class="fas fa-crown"></i> D I A M O N D</h3>  
+              <p class="package-description">👑 PREMIUM (VIP) 👑 Spesifikasi • Unlimited Limit • Akses Private Chat • Unlock Semua Fitur • HD/Remini Foto • NSFW (18+) • removebg • Bikin KTP (template foto)</p>  
+              <ul class="package-specs">  
+              </ul>  
+              <p class="price">Rp30.000<span class="price-period">/ 6Bulan</span></p>  
+              <button class="buy-btn" data-paket-id="premium-6">  
+                <i class="fas fa-shopping-cart"></i> Pesan Sekarang  
+              </button>  
+            </div>
+            
+            <div class="package-card premium-card fade-in">  
+              <h3 class="package-name"><i class="fas fa-crown"></i> P L A T I N U M </h3>  
+              <p class="package-description">👑 PREMIUM (VIP) 👑 Spesifikasi • Unlimited Limit • Akses Private Chat • Unlock Semua Fitur • HD/Remini Foto • NSFW (18+) • removebg • Bikin KTP (template foto)</p>  
+              <ul class="package-specs">  
+              </ul>  
+              <p class="price">Rp35.000<span class="price-period">/ 1Tahun</span></p>  
+              <button class="buy-btn" data-paket-id="premium-7">  
+                <i class="fas fa-shopping-cart"></i> Pesan Sekarang  
+              </button>  
+            </div>
+            
+            <div class="package-card premium-card fade-in">  
+              <h3 class="package-name"><i class="fas fa-crown"></i> L E G E N D</h3>  
+              <p class="package-description">👑 PREMIUM (VIP) 👑 Spesifikasi • Unlimited Limit • Akses Private Chat • Unlock Semua Fitur • HD/Remini Foto • NSFW (18+) • removebg • Bikin KTP (template foto)</p>  
+              <ul class="package-specs">  
+              </ul>  
+              <p class="price">Rp40.000<span class="price-period">/Permanen</span></p>  
+              <button class="buy-btn" data-paket-id="premium-8">  
+                <i class="fas fa-shopping-cart"></i> Pesan Sekarang  
+              </button>  
+            </div>
+          </div>  
+        </div>
+
+        <!-- PRODUK LAINNYA -->
+        <div id="produk-lainnya-package" class="package-container">  
+          <div class="packages">  
+            <div class="package-card fade-in">  
+              <h3 class="package-name"><i class="fas fa-handshake"></i> PT/Patner VIP</h3>  
+                <p class="package-description"></p>  
+              <ul class="package-specs">
+                
+                <li><i class="fas fa-check-circle"></i> 𝗚𝗘𝗧 𝗧𝗢 𝗠𝗨𝗥𝗜𝗗 𝗥𝗔𝗡𝗦𝗢𝗠𝗪𝗔𝗥𝗘 𝗩𝗜𝗣 </li>
+               <li><i class="fas fa-check-circle"></i> 𝗚𝗘𝗧 𝗧𝗢 𝗠𝗨𝗥𝗜𝗗 𝗥𝗔𝗡𝗦𝗢𝗠𝗪𝗔𝗥𝗘 𝗚𝗕 2 </li> 
+                <li><i class="fas fa-check-circle"></i> 𝗚𝗘𝗧 𝗧𝗢 𝗠𝗨𝗥𝗜𝗗 𝗔𝗣𝗞 𝗦𝗔𝗗𝗔𝗣</li>
+                <li><i class="fas fa-check-circle"></i> 𝗚𝗘𝗧 𝗧𝗢 𝗠𝗨𝗥𝗕𝗔𝗡𝗦</li>
+                <li><i class="fas fa-check-circle"></i> 𝗚𝗘𝗧 𝗧𝗢 𝗠𝗨𝗥𝗨𝗡𝗕𝗔𝗡𝗗</li>
+                <li><i class="fas fa-check-circle"></i> 𝗚𝗘𝗧 𝗧𝗢 𝗠𝗨𝗥𝗜𝗗 𝗟𝗢𝗚𝗢 </li>
+                <li><i class="fas fa-check-circle"></i> 𝗚𝗘𝗧 𝗧𝗢 𝗠𝗨𝗥𝗜𝗗 𝗖𝗥𝗘𝗔𝗧𝗘 𝗡𝗢𝗞𝗢𝗦</li>
+                <li><i class="fas fa-check-circle"></i> 𝗚𝗘𝗧 𝗧𝗢 𝗠𝗨𝗥𝗜𝗗 𝗥𝗜𝗡𝗘𝗠 𝗔𝗣𝗞</li>
+                <li><i class="fas fa-check-circle"></i> 𝗚𝗘𝗧 𝗧𝗢 𝗠𝗨𝗥𝗕𝗔𝗡𝗦 𝗜𝗚</li>
+                <li><i class="fas fa-check-circle"></i> 𝗚𝗘𝗧 𝗧𝗢 𝗧𝗢𝗢𝗟𝗦 𝗣𝗛𝗜𝗦𝗜𝗡𝗚</li>
+                <li><i class="fas fa-check-circle"></i> 𝗚𝗘𝗧 𝗧𝗢 𝗦𝗖 𝗨𝗕𝗢𝗧 </li>
+                <li><i class="fas fa-check-circle"></i> 𝗚𝗘𝗧 𝗧𝗢 𝗦𝗖 𝗝𝗔𝗦𝗘𝗕 𝗔𝗗 𝟯/𝟰 𝗠𝗔𝗖𝗔𝗠 (𝗘𝗡𝗖 𝗗𝗔𝗡 𝗔𝗗 𝗝𝗨𝗚𝗔 𝗡𝗢 𝗘𝗡𝗖)</li>
+                <li><i class="fas fa-check-circle"></i> 𝗚𝗘𝗧 𝗧𝗢 𝗦𝗖 𝗚𝗔𝗖𝗛𝗔 </li>
+                <li><i class="fas fa-check-circle"></i> 𝗚𝗘𝗧 𝗧𝗢 𝗦𝗖 𝗖𝗣𝗔𝗡𝗘𝗟 𝗧𝗘𝗟𝗘/𝗪𝗔</li>
+                <li><i class="fas fa-check-circle"></i> 𝗙𝗥𝗘𝗘 𝗦𝗖-𝗠𝗨𝗟𝗧𝗜𝗗𝗘𝗩𝗜𝗖𝗘-𝗩𝟰</li>
+                <li><i class="fas fa-check-circle"></i> 𝗚𝗘𝗧 𝗧𝗢 𝗔𝗟𝗟 𝗦𝗖 𝗬𝗔𝗡𝗚 𝗟𝗨 𝗕𝗨𝗧𝗨𝗛</li>
+                <li><i class="fas fa-check-circle"></i> 𝗚𝗘𝗧 𝗧𝗢 𝗧𝗨𝗧𝗢𝗥 𝗥𝗔𝗞𝗜𝗧 𝗔𝗣𝗞 𝗥𝗔𝗡𝗦𝗢𝗠 (𝗧𝗨𝗧𝗢𝗥 𝗕𝗘𝗥𝗨𝗣𝗔 𝗧𝗘𝗞𝗦/𝗩𝗜𝗗𝗜𝗢)</li>
+                <li><i class="fas fa-check-circle"></i> 𝗚𝗘𝗧 𝗧𝗢 𝗕𝗔𝗦𝗘 𝗪𝗔/𝗧𝗘𝗟𝗘</li>
+                <li><i class="fas fa-check-circle"></i> 𝗚𝗘𝗧 𝗧𝗢 𝗕𝗔𝗦𝗘 𝗔𝗣𝗞/𝗪𝗘𝗕 </li>
+                <li><i class="fas fa-check-circle"></i> 𝗚𝗘𝗧 𝗧𝗢 𝗣𝗔𝗡𝗘𝗟 𝟭𝟬𝗚𝗕 𝗝𝗜𝗞𝗔 𝗕𝗨𝗧𝗨𝗛</li>
+                <li><i class="fas fa-check-circle"></i> 𝗚𝗘𝗧 𝗕𝗨𝗬𝗘𝗥 (𝗞𝗟𝗔𝗨 𝗔𝗗𝗔)</li>
+                <li><i class="fas fa-check-circle"></i> 𝗙𝗥𝗘𝗘 𝗔𝗣𝗞 𝗕𝗨𝗚 𝗫𝘃𝟳 𝗦𝗘𝗠𝗜𝗡𝗚𝗚𝗨</li>
+                <li><i class="fas fa-check-circle"></i> 𝗔𝗟𝗟 𝗙𝗥𝗘𝗘 𝗨𝗣𝗗𝗔𝗧𝗘 + 𝗣𝗘𝗥𝗠𝗔𝗡𝗘𝗡</li>
+                
+              </ul>  
+              <p class="price">Rp20.000<span class="price-period">/ Custom</span></p>  
+              <button class="buy-btn" data-paket-id="produk-1">  
+                <i class="fas fa-shopping-cart"></i> Pesan Sekarang  
+              </button>  
+            </div>  
+
+            <div class="package-card fade-in" style="transition-delay: 0.1s">  
+              <h3 class="package-name"><i class="fas fa-globe"></i> Nokos / Biasa</h3>  
+              <p class="package-description">NOKOS (Nomor Kosong/Virtual) siap pakai untuk berbagai kebutuhan seperti verifikasi akun WhatsApp, Telegram, dan aplikasi lainnya, dengan nomor fresh yang belum pernah digunakan, tersedia berbagai pilihan negara sesuai stok, proses cepat, aman, dan praktis tanpa ribet—cocok untuk kamu yang butuh nomor luar negeri secara instan.</p>  
+              <ul class="package-specs">  
+                <li><i class="fas fa-check-circle"></i> Nokos fresh</li>  
+                <li><i class="fas fa-check-circle"></i> Stock terbatas</li>  
+                <li><i class="fas fa-check-circle"></i> Nokos Indonesia></i>  
+              </ul>  
+              <p class="price">Rp4.000<span class="price-period">/ Permnanen</span></p>  
+              <button class="buy-btn" data-paket-id="produk-2">  
+                <i class="fas fa-shopping-cart"></i> Pesan Sekarang  
+              </button>  
+            </div>  
+
+            <div class="package-card fade-in" style="transition-delay: 0.2s">  
+              <h3 class="package-name"><i class="fas fa-code"></i> Nokos Support fc/fakechat</h3>  
+              <p class="package-description">NOKOS (Nomor Kosong/Virtual) siap pakai untuk berbagai kebutuhan seperti verifikasi akun WhatsApp, Telegram, dan aplikasi lainnya, dengan nomor fresh yang belum pernah digunakan, tersedia berbagai pilihan negara sesuai stok, proses cepat, aman, dan praktis tanpa ribet—cocok untuk kamu yang butuh nomor luar negeri secara instan.</p>  
+              <ul class="package-specs">  
+                <li><i class="fas fa-check-circle"></i> Cocok buat ban nomor</li>  
+                <li><i class="fas fa-check-circle"></i> Nomor bukan bekas kenon</li>  
+             
+              </ul>  
+              <p class="price">Rp6.000<span class="price-period">/ Permanen</span></p>  
+              <button class="buy-btn" data-paket-id="produk-3">  
+                <i class="fas fa-shopping-cart"></i> Pesan Sekarang  
+              </button>  
+            </div>  
+
+            <div class="package-card fade-in" style="transition-delay: 0.3s">  
+              <h3 class="package-name"><i class="fas fa-chart-line"></i> Suntik Sosmed</h3>  
+              <p class="package-description">Layanan peningkatan followers, likes, views untuk sosial media.</p>  
+              <ul class="package-specs">  
+                <li><i class="fas fa-check-circle"></i> Instagram, TikTok, dll</li>  
+                <li><i class="fas fa-check-circle"></i> Cepat dan aman</li>  
+                <li><i class="fas fa-check-circle"></i> Harga bersahabat</li>  
+              </ul>  
+              <p class="price">Rp5.000<span class="price-period">/ Mulai</span></p>  
+              <button class="buy-btn" data-paket-id="produk-4">  
+                <i class="fas fa-shopping-cart"></i> Pesan Sekarang  
+              </button>  
+            </div>  
+
+            <div class="package-card fade-in" style="transition-delay: 0.4s">  
+              <h3 class="package-name"><i class="fas fa-palette"></i> Pembuatan Logo</h3>  
+              <p class="package-description">Desain logo profesional untuk brand, bisnis, atau personal.</p>  
+              <ul class="package-specs">  
+                <li><i class="fas fa-check-circle"></i> Desain sesuai keinginan</li>  
+                <li><i class="fas fa-check-circle"></i> File source lengkap</li>  
+                <li><i class="fas fa-check-circle"></i> Revisi sampai puas</li>  
+              </ul>  
+              <p class="price">Rp5.000<span class="price-period">/ Desain</span></p>  
+              <button class="buy-btn" data-paket-id="produk-5">  
+                <i class="fas fa-shopping-cart"></i> Pesan Sekarang  
+              </button>  
+            </div>  
+
+            <div class="package-card fade-in" style="transition-delay: 0.5s">  
+              <h3 class="package-name"><i class="fas fa-users"></i> MC Rekber / MC</h3>  
+              <p class="package-description">Jasa mediator rekber (rekening bersama) untuk transaksi aman.</p>  
+              <ul class="package-specs">  
+                <li><i class="fas fa-check-circle"></i> Transaksi aman</li>  
+                <li><i class="fas fa-check-circle"></i> Mediator profesional</li>  
+                <li><i class="fas fa-check-circle"></i> Biaya terjangkau</li>  
+              </ul>  
+              <p class="price">Rp2.000<span class="price-period">/ Transaksi</span></p>  
+              <button class="buy-btn" data-paket-id="produk-6">  
+                <i class="fas fa-shopping-cart"></i> Pesan Sekarang  
+              </button>  
+            </div>  
+
+            <div class="package-card fade-in" style="transition-delay: 0.6s">  
+              <h3 class="package-name"><i class="fas fa-robot"></i> Reseller Panel</h3>  
+              <p class="package-description">Jadi reseller panel Pterodactyl dengan harga spesial.</p>  
+              <ul class="package-specs">  
+                <li><i class="fas fa-check-circle"></i> Harga reseller murah</li>  
+                <li><i class="fas fa-check-circle"></i> Bisa jual lagi</li>  
+                <li><i class="fas fa-check-circle"></i> Support penuh</li>  
+                <li><i class="fas fa-check-circle"></i> PT setiap bulan</li>
+                <li><i class="fas fa-check-circle"></i> Baru masuk bayar 3k</li>
+                <li><i class="fas fa-check-circle"></i> 100 di urusin</li>
+              </ul>  
+              <p class="price">Rp15.000<span class="price-period">/ Reseller</span></p>  
+              <button class="buy-btn" data-paket-id="produk-7">  
+                <i class="fas fa-shopping-cart"></i> Pesan Sekarang  
+              </button>  
+            </div>  
+
+            <div class="package-card fade-in" style="transition-delay: 0.7s">  
+              <h3 class="package-name"><i class="fas fa-mobile-alt"></i> APK Bug XP7</h3>  
+              <p class="package-description">Feature Bug :
+- Crash UI
+- Delay Invisible
+- Force Invisible Andro
+- Force Invisible Ios
+- Force Relog
+- UI Killer
+- Spam Call
+- Blank 
+- Bug UI
+- Crash Click.</p>  
+              <ul class="package-specs">  
+                <li><i class="fas fa-check-circle"></i> bebas spam bug sepuasnya</li>  
+                <li><i class="fas fa-check-circle"></i> Hanya Login > Masukin No Target > Kirim Bug > Beress</li>  
+                <li><i class="fas fa-check-circle"></i> Bisa Doxing + Lacak Ip</li>  
+                <li><i class="fas fa-check-circle"></i> Bisa spam tele</li>
+                <li><i class="fas fa-check-circle"></i>bisa spam ngl</li>
+                <li><i class="fas fa-check-circle"></i> Dll</li>
+              </ul>  
+              <p class="price">Rp5.000<span class="price-period">/ Semimggu</span></p>  
+              <button class="buy-btn" data-paket-id="produk-8">  
+                <i class="fas fa-shopping-cart"></i> Pesan Sekarang  
+              </button>  
+            </div>  
+
+            <div class="package-card fade-in" style="transition-delay: 0.8s">  
+              <h3 class="package-name"><i class="fas fa-mobile-alt"></i> Apk Bug Xv7</h3>  
+              <p class="package-description">Feature Bug :
+- Crash UI
+- Delay Invisible
+- Force Invisible Andro
+- Force Invisible Ios
+- Force Relog
+- UI Killer
+- Spam Call
+- Blank 
+- Bug UI
+- Crash Click.</p>  
+              <ul class="package-specs">  
+                <li><i class="fas fa-check-circle"></i> Bebas Spam Bug Sepuasnya</li>  
+                <li><i class="fas fa-check-circle"></i> No Ribet & Tanpa Panel</li>  
+                <li><i class="fas fa-check-circle"></i> Hanya Login > Masukin No Target > Kirim Bug > Beress</li>  
+                <li><i class="fas fa-check-circle"></i> Bisa Doxing + Lacak Ip</li>
+                <li><i class="fas fa-check-circle"></i>bisa ban tele</li>
+                <li><i class="fas fa-check-circle"></i> bisa spam ngl</li>
+                <li><i class="fas fa-check-circle"></i> dll</li>
+              </ul>  
+              <p class="price">Rp10.000<span class="price-period">/ Sebulan</span></p>  
+              <button class="buy-btn" data-paket-id="produk-9">  
+                <i class="fas fa-shopping-cart"></i> Pesan Sekarang  
+              </button>  
+            </div>  
+         
+            <div class="package-card fade-in" style="transition-delay: 0.8s">  
+              <h3 class="package-name"><i class="fas fa-mobile-alt"></i> Apk Bug Xv7</h3>  
+              <p class="package-description">Feature Bug :
+- Crash UI
+- Delay Invisible
+- Force Invisible Andro
+- Force Invisible Ios
+- Force Relog
+- UI Killer
+- Spam Call
+- Blank 
+- Bug UI
+- Crash Click.</p>  
+              <ul class="package-specs">
+                
+                <li><i class="fas fa-check-circle"></i> Bebas Spam Bug Sepuasnya</li>  
+                <li><i class="fas fa-check-circle"></i> No Ribet & Tanpa Panel</li>  
+                <li><i class="fas fa-check-circle"></i> Hanya Login > Masukin No Target > Kirim Bug > Beress</li>  
+                <li><i class="fas fa-check-circle"></i> Bisa Doxing + Lacak Ip</li>
+                <li><i class="fas fa-check-circle"></i>bisa ban tele</li>
+                <li><i class="fas fa-check-circle"></i> bisa spam ngl</li>
+                <li><i class="fas fa-check-circle"></i> dll</li>
+              </ul>  
+              <p class="price">Rp15.000<span class="price-period">/ Permanen</span></p>  
+              <button class="buy-btn" data-paket-id="produk-9">  
+                <i class="fas fa-shopping-cart"></i> Pesan Sekarang  
+              </button>  
+            </div>  
+           </div>  
+        </div>
+      </div>  
+    </section>
+
+    <section id="faq">  
+      <div class="container">  
+        <h2 class="section-title fade-in">Pertanyaan <span>Umum</span></h2>  
+        <div class="faq-container">  
+
+          <div class="faq-item fade-in">  
+            <button class="faq-question">  
+              <span>Metode pembayaran apa saja yang diterima?</span>  
+              <i class="fas fa-chevron-down"></i>  
+            </button>  
+            <div class="faq-answer">  
+              <p>Kami menerima pembayaran melalui QRIS yang mencakup semua dompet digital seperti Dana, OVO, GoPay, dan juga mobile banking.</p>  
+            </div>  
+          </div>  
+
+          <div class="faq-item fade-in">  
+            <button class="faq-question">  
+              <span>Berapa lama proses aktivasi server setelah pembayaran?</span>  
+              <i class="fas fa-chevron-down"></i>  
+            </button>  
+            <div class="faq-answer">  
+              <p>Server akan langsung aktif dalam hitungan menit setelah pembayaran Anda berhasil dikonfirmasi.</p>  
+            </div>  
+          </div> 
+          
+          <div class="faq-item fade-in">  
+            <button class="faq-question">  
+              <span>Apakah server bisa diperpanjang?</span>  
+              <i class="fas fa-chevron-down"></i>  
+            </button>  
+            <div class="faq-answer">  
+              <p>Tentu saja bisa. Server dapat diperpanjang kapan saja agar tetap aktif sesuai kebutuhan Anda.</p>  
+            </div>  
+          </div> 
+
+          <div class="faq-item fade-in">  
+            <button class="faq-question">  
+              <span>Apakah ada kebijakan refund?</span>  
+              <i class="fas fa-chevron-down"></i>  
+            </button>  
+            <div class="faq-answer">  
+              <p>Kami tidak menyediakan refund setelah server diaktifkan. Namun, kami memberikan garansi layanan sesuai ketentuan yang berlaku.</p>  
+            </div>  
+          </div>  
+
+        </div>  
+      </div>  
+    </section>  
+
+  </main>  
+
+  <footer class="footer">  
+    <div class="container">  
+      <h2 class="footer-logo">Renn<span>Store</span></h2>  
+      <p>Solusi hosting Panel Pterodactyl terpercaya dengan performa maksimal dan dukungan teknis 24/7.</p>  
+      
+      <div class="social-links">  
+        <a href="https://wa.me/6282159355370" target="_blank" aria-label="WhatsApp">  
+          <i class="fab fa-whatsapp"></i>  
+        </a>  
+        <a href="https://t.me/RennStore_ID" target="_blank" aria-label="Telegram">  
+          <i class="fab fa-telegram"></i>  
+        </a>  
+        <a href="https://whatsapp.com/channel/0029VbC2vQ7ADTOI83LL4k2V" target="_blank" aria-label="Channel WhatsApp">  
+          <i class="fab fa-whatsapp"></i>  
+        </a>  
+      </div>  
+      <p class="copyright">© 2026 Renn Store. All rights reserved.</p>  
+    </div>  
+  </footer>  
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">  
+    <i class="fas fa-arrow-up"></i>  
+  </button>  
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+      // Vanta Background
+      try {
+        VANTA.NET({
+          el: "#vanta-bg",
+          mouseControls: true,
+          touchControls: true,
+          gyroControls: false,
+          minHeight: 200.00,
+          minWidth: 200.00,
+          scale: 1.00,
+          scaleMobile: 1.00,
+          color: 0x38bdf8,
+          backgroundColor: 0x0a0a0a,
+          points: 12.00,
+          maxDistance: 22.00,
+          spacing: 18.00,
+          showDots: true
+        });
+      } catch (e) {
+        console.log("Vanta fallback skipped");
+      }
+
+      // Package Stock
+      const packageStock = {
+        'panel-1': true,
+        'panel-2': true,
+        'panel-3': true,
+        'panel-4': true,
+        'vps-1': true,
+        'vps-2': true,
+        'vps-3': true,
+        'vps-5': true,
+        'vps-nat-1': true,
+        'vps-nat-2': true,
+        'vps-nat-3': true,
+        'vps-nat-4': true,
+        'vps-nat-5': true,
+        'sewa-bot-1': true,
+        'sewa-bot-2': true,
+        'sewa-bot-3': true,
+        'sewa-bot-4': true,
+        'sewa-bot-5': true,
+        'premium-1': true,
+        'premium-2': true,
+        'premium-3': true,
+        'premium-4': true,
+        'premium-5': true,
+        'premium-6': true,
+        'premium-7': true,
+        'premium-8': true,
+        'produk-1': true,
+        'produk-2': true,
+        'produk-3': true,
+        'produk-4': true,
+        'produk-5': true,
+        'produk-6': true,
+        'produk-7': true,
+        'produk-8': true,
+        'produk-9': true
+      };
+      
+      const contactConfig = {
+        'panel': {
+          whatsapp: true,     
+          telegramOwner: false, 
+          telegramBot: true,   
+          botUsername: false
+        },
+        'vps': {
+          whatsapp: true,    
+          telegramOwner: true, 
+          telegramBot: false   
+        },
+        'vps-nat': {  
+          whatsapp: true,    
+          telegramOwner: true, 
+          telegramBot: true,
+          botUsername: false
+        },
+        'sewa-bot': {
+          whatsapp: true,
+          telegramOwner: true,
+          telegramBot: false
+        },
+        'premium-bot': {
+          whatsapp: true,
+          telegramOwner: true,
+          telegramBot: false
+        },
+        'produk': {
+          whatsapp: true,
+          telegramOwner: true,
+          telegramBot: false
+        }
+      };
+
+      const createModal = (packageName, description, price, paketId) => {
+        const existingModal = document.querySelector('.contact-modal');
+        if (existingModal) existingModal.remove();
+        
+        let packageType = 'panel';
+        if (paketId.startsWith('vps-')) {
+          packageType = 'vps';
+        } else if (paketId.startsWith('vps-nat-')) {
+          packageType = 'vps-nat';
+        } else if (paketId.startsWith('sewa-bot-')) {
+          packageType = 'sewa-bot';
+        } else if (paketId.startsWith('premium-')) {
+          packageType = 'premium-bot';
+        } else if (paketId.startsWith('produk-')) {
+          packageType = 'produk';
+        }
+        
+        const config = contactConfig[packageType];
+        let contactOptionsHTML = '';
+        
+        if (config.whatsapp === true) {
+          contactOptionsHTML += `
+            <a href="https://wa.me/6282159355370?text=${encodeURIComponent(`Halo, saya ingin pesan paket :\n\nNama Paket : ${packageName}\nDeskripsi: ${description}\nHarga: ${price}\n\nApakah masih tersedia?`)}" 
+               class="contact-option whatsapp-option track-click" target="_blank">
+              <div class="option-icon">
+                <i class="fab fa-whatsapp"></i>
+              </div>
+              <div class="option-text">
+                <h4>WhatsApp</h4>
+                <p>Hubungi via WhatsApp</p>
+              </div>
+            </a>
+          `;
+        }
+        
+        if (config.telegramOwner === true) {
+          contactOptionsHTML += `
+            <a href="https://t.me/RennStore_ID?text=${encodeURIComponent(`Halo, saya ingin pesan paket:\n\nNama Paket : ${packageName}\nDeskripsi : ${description}\nHarga : ${price}\n\nApakah masih tersedia?`)}" 
+               class="contact-option telegram-owner-option track-click" target="_blank">
+              <div class="option-icon">
+                <i class="fab fa-telegram"></i>
+              </div>
+              <div class="option-text">
+                <h4>Telegram Owner</h4>
+                <p>Hubungi langsung owner</p>
+              </div>
+            </a>
+          `;
+        }
+        
+        if (config.telegramBot === true) {
+          contactOptionsHTML += `
+            <a href="https://t.me/RennStore_ID" 
+               class="contact-option telegram-bot-option track-click" target="_blank">
+              <div class="option-icon">
+                <i class="fas fa-robot"></i>
+              </div>
+              <div class="option-text">
+                <h4>Telegram Owner</h4>
+                <p>Pesan lewat admin Telegram</p>
+              </div>
+            </a>
+          `;
+        }
+        
+        if (!contactOptionsHTML) {
+          contactOptionsHTML = `
+            <div class="contact-option disabled" style="opacity: 0.7; cursor: not-allowed;">
+              <div class="option-icon">
+                <i class="fas fa-ban"></i>
+              </div>
+              <div class="option-text">
+                <h4>Tidak Tersedia</h4>
+                <p>Kontak tidak tersedia untuk paket ini</p>
+              </div>
+            </div>
+          `;
+        }
+
+        const modal = document.createElement('div');
+        modal.className = 'contact-modal';
+        modal.innerHTML = `
+          <div class="modal-overlay"></div>
+          <div class="modal-content">
+            <div class="modal-header">
+              <h3>Pilih Metode Kontak</h3>
+              <button class="modal-close"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+              <div class="modal-package-info">
+                <strong>Paket :</strong> ${packageName}<br>
+                <strong>Harga :</strong> ${price}
+              </div>
+              <div class="contact-options">
+                ${contactOptionsHTML}
+              </div>
+            </div>
+          </div>
+        `;
+        
+        document.body.appendChild(modal);
+        
+        modal.querySelector('.modal-close').addEventListener('click', () => {
+          modal.remove();
+        });
+        
+        modal.querySelector('.modal-overlay').addEventListener('click', () => {
+          modal.remove();
+        });
+        
+        const closeModal = (e) => {
+          if (e.key === 'Escape') {
+            modal.remove();
+            document.removeEventListener('keydown', closeModal);
+          }
+        };
+        document.addEventListener('keydown', closeModal);
+      };
+
+      const initBuyButtons = () => {
+        const buyButtons = document.querySelectorAll('.buy-btn[data-paket-id]');
+        
+        buyButtons.forEach(button => {
+          const paketId = button.dataset.paketId;
+          const isStokAvailable = packageStock[paketId];
+
+          if (!isStokAvailable) {
+            button.classList.add('disabled');
+            button.innerHTML = '<i class="fas fa-times-circle"></i> Stok kosong';
+          } else {
+            button.innerHTML = '<i class="fas fa-shopping-cart"></i> Pesan Sekarang';
+            
+            const newButton = button.cloneNode(true);
+            button.parentNode.replaceChild(newButton, button);
+            
+            newButton.addEventListener('click', (e) => {
+              e.preventDefault();
+              const card = newButton.closest('.package-card');
+              const packageName = card.querySelector('.package-name').textContent;
+              const description = card.querySelector('.package-description')?.textContent || '';
+              const price = card.querySelector('.price').textContent;
+              
+              createModal(packageName, description, price, paketId);
+            });
+          }
+        });
+      };
+
+      initBuyButtons();
+
+      // Preloader
+      const preloader = document.querySelector('.preloader');
+      if (preloader) {
+        document.body.style.overflow = 'hidden';
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            preloader.style.opacity = '0';
+            preloader.style.visibility = 'hidden';
+            document.body.style.overflow = 'auto';
+            preloader.addEventListener('transitionend', () => {
+              preloader.remove();
+            });
+          }, 1500);
+        });
+      }
+
+      // Navbar scroll effect
+      const navbar = document.getElementById('navbar');
+      window.addEventListener('scroll', () => {
+        if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 50);
+      });
+
+      // Hamburger menu
+      const hamburger = document.getElementById('hamburger');
+      const navMenu = document.getElementById('nav-menu');
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      if (hamburger && navMenu) {
+        hamburger.addEventListener('click', () => {
+          navMenu.classList.toggle('active');
+          hamburger.innerHTML = navMenu.classList.contains('active')
+            ? '<i class="fas fa-times"></i>'
+            : '<i class="fas fa-bars"></i>';
+        });
+
+        navLinks.forEach(link => {
+          link.addEventListener('click', () => {
+            navMenu.classList.remove('active');
+            if (hamburger) hamburger.innerHTML = '<i class="fas fa-bars"></i>';
+          });
+        });
+      }
+
+      // Package toggle - FIXED
+      const toggleButtons = document.querySelectorAll('.toggle-btn');
+      const packageContainers = document.querySelectorAll('.package-container');
+
+      toggleButtons.forEach(button => {
+        button.addEventListener('click', () => {
+          const packageName = button.dataset.package;
+          if (packageName) {
+            toggleButtons.forEach(btn => btn.classList.remove('active'));
+            packageContainers.forEach(container => container.classList.remove('active'));
+            button.classList.add('active');
+            const targetContainer = document.getElementById(`${packageName}-package`);
+            if (targetContainer) {
+              targetContainer.classList.add('active');
+            }
+          }
+        });
+      });
+
+      // FAQ accordion
+      const faqItems = document.querySelectorAll('.faq-item');
+      faqItems.forEach(item => {
+        const question = item.querySelector('.faq-question');
+        if (question) {
+          question.addEventListener('click', () => {
+            const isActive = item.classList.contains('active');
+            faqItems.forEach(otherItem => otherItem.classList.remove('active'));
+            if (!isActive) item.classList.add('active');
+          });
+        }
+      });
+
+      // Back to top button
+      const backToTopButton = document.getElementById('backToTop');
+      if (backToTopButton) {
+        window.addEventListener('scroll', () => {
+          backToTopButton.classList.toggle('visible', window.scrollY > 300);
+        });
+
+        backToTopButton.addEventListener('click', (e) => {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      // Fade in animation
+      const fadeInElements = document.querySelectorAll('.fade-in');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+        
+      fadeInElements.forEach(el => observer.observe(el));
+    });
+  </script>
+</body>  
+</html>
